@@ -1,0 +1,7 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/paramosr/k8s-gitops-lab-hello-api
+  tag: ""     # we are not using tags
+  digest: ""  # pipeline will update
+service:
+  port: 3000

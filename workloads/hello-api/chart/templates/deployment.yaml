@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: hello-api }
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector: { matchLabels: { app: hello-api } }
+  template:
+    metadata: { labels: { app: hello-api } }
+    spec:
+      securityContext: { runAsNonRoot: true }
+      containers:
+      - name: hello-api
+        image: "{{ .Values.image.repository }}@{{ .Values.image.digest }}"
+        ports: [ { containerPort: 3000 } ]
+        securityContext: { readOnlyRootFilesystem: true }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: hello-api }
+spec:
+  selector: { app: hello-api }
+  ports: [ { port: 80, targetPort: 3000 } ]

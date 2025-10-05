@@ -1,0 +1,4 @@
+image:
+  repository: ghcr.io/paramosr/k8s-gitops-lab-hello-api
+  digest: "sha256:PENDIENTE"
+replicaCount: 1
